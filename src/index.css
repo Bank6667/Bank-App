@@ -574,3 +574,7 @@
  .trust-modal{padding:25px 20px}
  .customer-trust-experience.is-compact{padding:0 14px 20px}
 }
+
+.customer-auth .customer-trust-experience{grid-column:1/-1}
+.customer-trust-experience.is-compact{margin-left:258px}
+@media(max-width:760px){.customer-trust-experience.is-compact{margin-left:0}}
