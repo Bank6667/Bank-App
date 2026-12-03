@@ -489,3 +489,92 @@
 .auth-neutral-heading{width:min(100%,430px);justify-content:space-between}
 .auth-secure-label{display:flex;align-items:center;gap:9px}
 @media(max-width:420px){.auth-neutral-heading .language-picker span{display:none}.auth-neutral-heading .language-picker select{max-width:90px}}
+
+
+/* Customer experience: trust centre, privacy controls and refined sign-in */
+.customer-auth .generic-auth-main{position:relative;display:grid;grid-template-columns:minmax(280px,1fr) minmax(350px,430px);grid-template-areas:"story heading" "story form" "footer footer";column-gap:clamp(44px,8vw,130px);row-gap:14px;align-content:center;justify-content:center;padding:58px clamp(24px,8vw,130px);background:radial-gradient(ellipse at 18% 22%,#e3edf0 0%,#f6f8f8 44%,#f0f4f5 100%)}
+.customer-login-story{grid-area:story;align-self:center;max-width:550px;padding:22px 0;color:#19394b}
+.login-story-kicker{display:flex;align-items:center;gap:9px;color:#738a91;font-size:10px;font-weight:800;letter-spacing:1.8px}
+.login-story-kicker svg{color:var(--brand-secondary,#287078)}
+.customer-login-story h1{max-width:520px;margin:24px 0 16px;color:#16394d;font:800 clamp(34px,4.2vw,57px)/1.08 Manrope,sans-serif;letter-spacing:-1.7px}
+.customer-login-story>p{max-width:450px;color:#71828b;font-size:14px;line-height:1.85}
+.login-story-points{display:grid;gap:14px;margin:30px 0;color:#405b68;font-size:12px;font-weight:650}
+.login-story-points span{display:flex;align-items:center;gap:11px}
+.login-story-points svg{color:var(--brand-secondary,#287078)}
+.login-story-card{position:relative;overflow:hidden;max-width:440px;min-height:150px;margin-top:30px;padding:22px 25px;border:1px solid #ffffff75;border-radius:18px;background:linear-gradient(115deg,var(--brand-primary,#163b55),color-mix(in srgb,var(--brand-primary,#163b55) 65%,var(--brand-secondary,#287078)));box-shadow:0 24px 55px #1c3d4c20;color:#fff}
+.login-story-card>div{display:flex;justify-content:space-between;align-items:center;color:#d8e5e5;font-size:9px;letter-spacing:1.7px}
+.login-story-card>div svg{color:#d7c49a}
+.login-story-card strong{display:block;margin:24px 0 5px;font:700 22px Manrope}
+.login-story-card small{color:#c6d6d8;font-size:10px}
+.login-story-card i{position:absolute;width:160px;height:160px;border:1px solid #ffffff1c;border-radius:50%;right:-45px;top:45px}
+.login-story-card i:nth-of-type(2){width:210px;height:210px;right:-70px;top:20px}
+.login-story-card i:nth-of-type(3){width:260px;height:260px;right:-95px;top:-5px}
+.customer-auth .auth-neutral-heading{grid-area:heading;width:100%;max-width:430px;justify-self:center}
+.customer-auth .generic-auth-main .login-card{grid-area:form;width:100%;max-width:430px;justify-self:center;padding:35px 36px;border:1px solid #e4eaeb;border-radius:18px;box-shadow:0 25px 75px #18354d13}
+.customer-auth .login-card h2{font-size:27px;letter-spacing:-.6px}
+.customer-auth .login-card label{gap:8px;margin:17px 0;color:#465e69;font-size:11px}
+.customer-auth .login-card input{height:48px;border-radius:10px;background:#fbfcfc}
+.customer-auth .login-card .primary{min-height:48px;border-radius:10px;margin-top:14px}
+.customer-trust-experience{grid-area:footer;width:min(100%,1250px);justify-self:center;padding:28px 0 0;color:#71828a}
+.trust-footer-main{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:22px 0;border-top:1px solid #dfe7e8}
+.trust-footer-brand{display:flex;align-items:center;gap:11px}
+.trust-shield{width:37px;height:37px;display:grid;place-items:center;border-radius:11px;background:#e4eeec;color:var(--brand-secondary,#287078)}
+.trust-footer-brand b,.trust-footer-brand small{display:block}
+.trust-footer-brand b{color:#35515d;font:700 12px Manrope}
+.trust-footer-brand small{margin-top:4px;color:#89979c;font-size:9px}
+.trust-footer-links{display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+.trust-footer-links button,.cookie-copy button{padding:3px 0;border:0;background:transparent;color:#667c84;font-size:10px;font-weight:650}
+.trust-footer-links button:hover,.cookie-copy button:hover{text-decoration:underline;color:var(--brand-primary,#163b55)}
+.trust-footer-bottom{display:flex;justify-content:space-between;gap:15px;padding:13px 0 0;border-top:1px solid #e4eaeb;color:#9aa6a9;font-size:9px}
+.trust-footer-bottom span:last-child{display:flex;align-items:center;gap:6px}
+.trust-footer-bottom svg{color:var(--brand-secondary,#287078)}
+.customer-trust-experience.is-compact{width:100%;max-width:none;padding:0 48px 24px;background:#fff}
+.customer-trust-experience.is-compact .trust-footer-main{padding:20px 0 15px}
+.cookie-consent{position:fixed;z-index:80;left:22px;right:22px;bottom:20px;display:flex;align-items:center;justify-content:space-between;gap:22px;max-width:920px;margin:0 auto;padding:18px 20px;border:1px solid #dfe8e7;border-radius:15px;background:#fff;box-shadow:0 18px 60px #18384a25}
+.cookie-copy b{color:#264652;font:700 13px Manrope}
+.cookie-copy p{margin:5px 0 0;color:#75868b;font-size:10px;line-height:1.6}
+.cookie-copy button{color:var(--brand-primary,#163b55);font-size:10px;text-decoration:underline}
+.cookie-actions,.cookie-modal-actions{display:flex;gap:8px;flex:none}
+.cookie-actions button,.cookie-modal-actions button{min-height:38px;padding:0 13px;border-radius:8px;font-size:10px;font-weight:700}
+.cookie-essential{border:1px solid #d9e2e3;background:#fff;color:#506872}
+.cookie-accept{border:1px solid var(--brand-primary,#163b55);background:var(--brand-primary,#163b55);color:#fff}
+.trust-modal-backdrop{position:fixed;inset:0;z-index:90;display:grid;place-items:center;padding:18px;background:#102b3c9c}
+.trust-modal{position:relative;width:min(100%,560px);max-height:min(82dvh,720px);overflow:auto;padding:34px;border:1px solid #e7eded;border-radius:18px;background:#fff;box-shadow:0 28px 90px #071d2b40}
+.trust-modal-close{position:absolute;right:17px;top:17px;width:34px;height:34px;display:grid;place-items:center;border:0;border-radius:9px;background:#f1f5f5;color:#6b7e84}
+.trust-modal-icon{width:43px;height:43px;display:grid;place-items:center;border-radius:13px;background:#eaf1ef;color:var(--brand-secondary,#287078)}
+.trust-modal h2{margin:18px 0 12px;color:#1c3c4b;font:750 22px Manrope}
+.trust-modal>p{color:#687b83;font-size:12px;line-height:1.9}
+.trust-modal-done{min-width:100px;min-height:40px;margin-top:16px;padding:0 17px;border:0;border-radius:9px;background:var(--brand-primary,#163b55);color:#fff;font-size:11px;font-weight:700}
+.cookie-modal-actions{margin-top:20px}
+@media(max-width:850px){
+ .customer-auth .generic-auth-main{grid-template-columns:minmax(0,430px);grid-template-areas:"story" "heading" "form" "footer";gap:12px;padding:34px 18px}
+ .customer-login-story{max-width:430px;padding:0 0 5px}
+ .customer-login-story h1{margin:15px 0 10px;font-size:34px}
+ .customer-login-story>p{font-size:12px}
+ .login-story-points{grid-template-columns:1fr 1fr;gap:10px;margin:18px 0}
+ .login-story-points span{font-size:10px}
+ .login-story-card{display:none}
+ .customer-auth .auth-neutral-heading{margin-top:8px}
+ .customer-trust-experience{padding-top:14px}
+ .trust-footer-main{align-items:flex-start;flex-direction:column}
+ .trust-footer-links{gap:15px}
+ .customer-trust-experience.is-compact{padding:0 18px 22px}
+}
+@media(max-width:560px){
+ .customer-auth .generic-auth-main{padding:23px 14px}
+ .customer-login-story h1{font-size:29px;letter-spacing:-.8px}
+ .login-story-points{grid-template-columns:1fr}
+ .customer-auth .generic-auth-main .login-card{padding:25px 20px}
+ .trust-footer-main{gap:15px}
+ .trust-footer-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px 22px}
+ .trust-footer-bottom{flex-direction:column}
+ .cookie-consent{left:10px;right:10px;bottom:10px;display:block;padding:15px;border-radius:13px}
+ .cookie-actions{margin-top:13px}
+ .cookie-actions button{flex:1}
+ .trust-modal{padding:25px 20px}
+ .customer-trust-experience.is-compact{padding:0 14px 20px}
+}
+
+.customer-auth .customer-trust-experience{grid-column:1/-1}
+.customer-trust-experience.is-compact{margin-left:258px}
+@media(max-width:760px){.customer-trust-experience.is-compact{margin-left:0}}
