@@ -9,7 +9,7 @@ import { isSupabaseConfigured, supabase, simulatorAction } from './lib/supabase'
 
 type Profile = { id: string; role: 'admin' | 'customer'; display_name: string; email: string | null; avatar_url?: string | null; avatar_display_url?: string | null; phone?: string | null; address?: string | null; country_name?: string | null; country_code?: string | null; demo_pin_set_at?: string | null; welcome_seen_at?: string | null };
 type Account = { id: string; user_id: string; created_at?: string; display_account_name: string; bank_display_name: string; bank_logo_url?: string | null; bank_banner_url?: string | null; brand_primary_color?: string; brand_secondary_color?: string; currency_code: string; country_name?: string; country_code?: string; simulated_balance: number; account_suffix: string; account_number?: string | null; account_type?: string; account_status?: string; transfer_approved?: boolean; branch_name?: string | null; branch_address?: string | null; support_phone?: string | null; support_email?: string | null; website_url?: string | null; cardholder_name?: string | null; card_last4?: string | null; card_expiry?: string | null; card_status?: string; card_image_url?: string | null };
-type Tx = { id: string; description: string; amount: number; direction: 'in'|'out'; status: string; occurred_at: string; currency_code?: string };
+type Tx = { id: string; description: string; amount: number; direction: 'in'|'out'; status: string; occurred_at: string; currency_code?: string; sender_name?: string | null };
 type Notice = { id: string; title: string; body: string; read_at: string | null; created_at: string };
 type Conversation = { id: string; customer_id: string; status: string; last_message_at: string; customer?: Profile };
 type Message = { id: string; sender_id: string; body: string; created_at: string; attachment_path?: string | null; attachment_mime_type?: string | null; attachment_name?: string | null; attachment_url?: string | null };
@@ -19,6 +19,7 @@ const money = (amount: number, currency = 'NGN') => {
   catch { return code + ' ' + new Intl.NumberFormat('en-NG', { maximumFractionDigits: 2 }).format(Number(amount || 0)); }
 };
 const dateText = (value: string) => new Date(value).toLocaleString();
+const localDateTimeInput = () => { const d = new Date(); const pad = (n:number) => String(n).padStart(2,'0'); return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`; };
 const isValidIban = (value: string) => {
   const iban = value.replace(/\s/g, '').toUpperCase();
   if (!/^[A-Z]{2}\d{2}[A-Z0-9]{11,30}$/.test(iban)) return false;
@@ -64,7 +65,7 @@ export default function App() {
   const [createdCredentials, setCreatedCredentials] = useState<{email:string;password:string}|null>(null);
   const [editingCustomerId, setEditingCustomerId] = useState('');
   const [customerForm, setCustomerForm] = useState<any>({});
-  const [adjust, setAdjust] = useState({ customer_id: '', amount: '', direction: 'in', description: 'Admin balance adjustment' });
+  const [adjust, setAdjust] = useState({ customer_id: '', amount: '', direction: 'in', description: 'Incoming account credit', source_mode: 'management', sender_name: '', occurred_at: localDateTimeInput() });
   const [transfer, setTransfer] = useState({ transfer_type: 'domestic', recipient_name: '', recipient_bank: '', recipient_account: '', recipient_country: '', recipient_currency: '', swift_bic: '', amount: '', description: '', pin: '' });
   const [showTransferConfirm, setShowTransferConfirm] = useState(false);
   const [showPinPrompt, setShowPinPrompt] = useState(false);
@@ -344,8 +345,9 @@ export default function App() {
   const adjustBalance = async (e: FormEvent) => {
     e.preventDefault(); setError('');
     try {
-      await act({ action:'admin_adjust_balance', customer_id:adjust.customer_id, amount:Number(adjust.amount), direction:adjust.direction, description:adjust.description });
-      setAdjust({ ...adjust, amount:'' }); await loadAdminData(); flash('Simulated balance updated.');
+      await act({ action:'admin_record_transaction', customer_id:adjust.customer_id, amount:Number(adjust.amount), direction:adjust.direction, description:adjust.description, source_mode:adjust.source_mode, sender_name:adjust.source_mode==='management'?'Management':adjust.sender_name, occurred_at:new Date(adjust.occurred_at).toISOString() });
+      setAdjust({ ...adjust, amount:'', sender_name:'', occurred_at:localDateTimeInput() });
+      await loadAdminData(); flash('Simulated account transaction recorded and balance updated.');
     } catch (err:any) { setError(err.message); }
   };
   const changePassword = async (e: FormEvent) => {
