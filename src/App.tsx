@@ -182,7 +182,7 @@ export default function App() {
         const { data: p, error: e } = await supabase!.from('profiles').select('id,role,display_name,email,avatar_url,phone,address,country_name,country_code,demo_pin_set_at,welcome_seen_at,created_at').eq('id', user.id).maybeSingle();
         if (e) setError(e.message);
         else if (p && entryRole && p.role !== entryRole) { await supabase!.auth.signOut(); setSessionUser(null); setError(`This link is for ${entryRole === 'admin' ? 'administrators' : 'customers'} only. Sign in with the correct account.`); }
-        else if (p) { const displayProfile = await addAvatarDisplayUrl(p as Profile); setProfile(displayProfile); await refresh(p as Profile); if (!p.welcome_seen_at && p.role === 'customer') setShowWelcome(true); }
+        else if (p) { const displayProfile = await addAvatarDisplayUrl(p as Profile); setProfile(displayProfile); await refresh(p as Profile); if (p.role === 'customer') setShowWelcome(true); }
       }
       setBooting(false);
     });
@@ -217,7 +217,7 @@ export default function App() {
       if (pErr) throw pErr;
       if (entryRole && p.role !== entryRole) { await supabase.auth.signOut(); throw new Error(`This link is for ${entryRole === 'admin' ? 'administrators' : 'customers'} only. Sign in with the correct account.`); }
       const displayProfile = await addAvatarDisplayUrl(p as Profile); setProfile(displayProfile); await refresh(p as Profile); setTab('overview');
-      if (!p.welcome_seen_at && p.role === 'customer') setShowWelcome(true);
+      if (p.role === 'customer') setShowWelcome(true);
     } catch (err:any) { setError(err.message || 'Unable to sign in'); }
     finally { setLoginBusy(false); }
   };
