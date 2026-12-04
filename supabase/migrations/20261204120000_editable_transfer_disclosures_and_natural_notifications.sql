@@ -42,9 +42,9 @@ begin
     values (v_account_id, 'Simulated transfer: ' || v_description, p_amount, 'out', 'Simulated', v_currency_code)
     returning id into v_tx_id;
   insert into public.notifications(user_id, title, body, kind)
-    values (p_user_id, 'Payment recorded',
-      'Your payment to ' || v_description || ' for ' || to_char(p_amount, 'FM999,999,999,990.00') || ' ' ||
-      coalesce(v_currency_code, 'NGN') || ' has been recorded in your account activity.', 'transaction');
+    values (p_user_id, 'Payment activity updated',
+      'A payment entry to ' || v_description || ' for ' || to_char(p_amount, 'FM999,999,999,990.00') || ' ' ||
+      coalesce(v_currency_code, 'NGN') || ' has been added to your account activity.', 'transaction');
   return jsonb_build_object('success', true, 'transaction_id', v_tx_id,
     'simulated_balance', v_balance - p_amount, 'status', 'Simulated', 'real_payment_sent', false);
 end;
