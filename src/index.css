@@ -827,3 +827,5 @@
   .customer-app .modal-backdrop{align-items:flex-end;padding:12px 10px calc(12px + env(safe-area-inset-bottom))}
   .customer-app .modal{width:100%;max-width:480px;max-height:88dvh;overflow:auto;border-radius:22px 22px 18px 18px;padding:25px 20px 20px}
 }
+
+.auth-simulator-warning{display:flex;align-items:flex-start;gap:11px;margin:15px 0 18px;padding:13px 14px;border:1px solid #d7c49c;border-left:3px solid #a78346;border-radius:9px;background:#fbf7ee;color:#655437;font-size:11px;line-height:1.65}.auth-simulator-warning svg{flex:none;margin-top:1px;color:#92713d}.auth-simulator-warning b{display:block;margin-bottom:2px;color:#574322;font-size:11px}
