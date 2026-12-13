@@ -20,12 +20,13 @@ const money = (amount: number, currency = 'NGN') => {
 };
 const dateText = (value: string) => new Date(value).toLocaleString();
 const customerNotificationBody = (body: string) => body
-  .replace(/You received\\s+(?:(?:US\\$|[$€£₦])\\s*)?[\\d,]+(?:\\.\\d{1,2})?\\s*(?:[A-Z]{3})?\\s+from/i, 'You received a payment from')
-  .replace(/(?:(?:US\\$|[$€£₦])\\s*)?[\\d,]+(?:\\.\\d{1,2})?\\s*(?:[A-Z]{3})?\\s+was deducted for/i, 'A debit was recorded for')
-  .replace(/for\\s+(?:(?:US\\$|[$€£₦])\\s*)?[\\d,]+(?:\\.\\d{1,2})?\\s*(?:[A-Z]{3})?\\s+has been added/i, 'has been added')
-  .replace(/(?:US\\$|[$€£₦])\\s*[\\d,]+(?:\\.\\d{1,2})?/g, '')
-  .replace(/\\b[\\d,]+(?:\\.\\d{1,2})?\\s*(?:NGN|USD|GBP|EUR|CAD|AUD|JPY|CNY|INR|ZAR|CHF|AED|SGD|KES|GHS)\\b/gi, '')
-  .replace(/\\s{2,}/g, ' ')
+  .replace(/\bYou received\s+(?:(?:US\$|[$€£₦])\s*)?(?:[A-Z]{3}\s*)?[\d,]+(?:\.\d{1,2})?\s*(?:[A-Z]{3})?\s+from\b/i, 'You received a payment from')
+  .replace(/(?:(?:US\$|[$€£₦])\s*)?(?:[A-Z]{3}\s*)?[\d,]+(?:\.\d{1,2})?\s*(?:[A-Z]{3})?\s+was deducted for\b/i, 'A debit was recorded for')
+  .replace(/\bfor\s+(?:(?:US\$|[$€£₦])\s*)?(?:[A-Z]{3}\s*)?[\d,]+(?:\.\d{1,2})?\s*(?:[A-Z]{3})?\s+has been added\b/i, 'has been added')
+  .replace(/(?:US\$|[$€£₦])\s*[\d,]+(?:\.\d{1,2})?/g, '')
+  .replace(/\b(?:NGN|USD|GBP|EUR|CAD|AUD|JPY|CNY|INR|ZAR|CHF|AED|SGD|KES|GHS)\s*[\d,]+(?:\.\d{1,2})?\b/gi, '')
+  .replace(/\b[\d,]+(?:\.\d{1,2})?\s*(?:NGN|USD|GBP|EUR|CAD|AUD|JPY|CNY|INR|ZAR|CHF|AED|SGD|KES|GHS)\b/gi, '')
+  .replace(/\s{2,}/g, ' ')
   .trim();
 const localDateTimeInput = () => { const d = new Date(); const pad = (n:number) => String(n).padStart(2,'0'); return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`; };
 const isValidIban = (value: string) => {
