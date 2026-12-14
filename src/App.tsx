@@ -87,7 +87,7 @@ export default function App() {
   const [chatText, setChatText] = useState('');
   const [newPassword, setNewPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
-  const entryRole = window.location.pathname.startsWith('/admin') ? 'admin' : window.location.pathname.startsWith('/user') ? 'customer' : null;
+  const entryRole = window.location.pathname.startsWith('/admin') ? 'admin' : 'customer';
   const t = (label: string) => {
     const dictionaries: Record<string, Record<string,string>> = {
       fr: {'Overview':'Vue d’ensemble','Customers':'Clients','Balance controls':'Gestion des soldes','Support inbox':'Boîte de support','Settings':'Paramètres','Activity':'Activité','Transfers':'Virements','Transactions':'Transactions','Notifications':'Notifications','Customer care':'Service client','Security':'Sécurité','Sign out':'Déconnexion','Workspace':'Espace de travail','Sign in to continue':'Connectez-vous pour continuer','Use the login details provided by your administrator.':'Utilisez les identifiants fournis par votre administrateur.','Email address':'Adresse e-mail','Password':'Mot de passe','Sign in':'Se connecter','Make a transfer':'Effectuer un virement','View activity':'Voir l’activité','Transfer money':'Envoyer de l’argent','Get support':'Contacter le support','Recent transactions':'Transactions récentes','View all':'Tout voir','Account settings':'Paramètres du compte','Personal information':'Informations personnelles','Account preferences':'Préférences du compte','Security and support':'Sécurité et assistance','Domestic transfer':'Virement national','International transfer':'Virement international','Transfer passcode':'Code secret du virement','Continue':'Continuer','Cancel':'Annuler'},
