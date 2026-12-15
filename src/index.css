@@ -1446,3 +1446,69 @@
   .customer-app .sidebar .nav-item svg,
   .customer-app .customer-quick-strip > button { transition: none !important; }
 }
+
+/* Bank-wide branding controls and customer display preferences */
+.customer-app .sidebar,
+.admin-app .sidebar {
+  background: linear-gradient(180deg, color-mix(in srgb,var(--sidebar-color,var(--brand-primary,#163b55)) 96%,#071a2a), var(--sidebar-color,var(--brand-primary,#163b55))) !important;
+}
+.customer-app .sidebar .nav-item.active,
+.admin-app .sidebar .nav-item.active {
+  background: color-mix(in srgb,var(--brand-secondary,#287078) 22%,#ffffff) !important;
+  color: var(--brand-primary,#163b55) !important;
+  border-color: color-mix(in srgb,var(--brand-secondary,#287078) 38%,#ffffff) !important;
+}
+.customer-app .sidebar .nav-item.active svg,
+.admin-app .sidebar .nav-item.active svg { color: var(--brand-primary,#163b55) !important; }
+.customer-app .primary,
+.customer-app .customer-login-submit,
+.admin-app .primary {
+  background: linear-gradient(115deg,var(--brand-primary,#163b55),var(--brand-secondary,#287078)) !important;
+}
+.customer-app .outline,
+.admin-app .outline,
+.customer-app .text-btn,
+.admin-app .text-btn { border-color: color-mix(in srgb,var(--brand-primary,#163b55) 24%,#ffffff); }
+.sidebar-colour-setting { display:grid; gap:13px; padding:14px; border:1px solid #e6eeeb; border-radius:12px; background:#f8fbfa; }
+.sidebar-colour-setting label { display:grid; gap:7px; color:#36545a; font-size:11px; font-weight:700; }
+.sidebar-colour-setting input[type=color] { width:100%; min-height:40px; padding:4px; }
+.sidebar-colour-setting small { color:#819294; font-size:9px; font-weight:400; line-height:1.5; }
+.theme-toggle { flex:none; }
+.theme-dark { background:#101a24 !important; color:#e5edf3 !important; color-scheme:dark; }
+.theme-dark .main-area { background:#101a24 !important; }
+.theme-dark .topbar { background:#172533 !important; border-color:#2a3a49 !important; color:#e7eef4 !important; }
+.theme-dark .topbar h1,.theme-dark .breadcrumb,.theme-dark .top-user,
+.theme-dark .section-intro h2,.theme-dark .welcome-row h2 { color:#eaf1f6 !important; }
+.theme-dark .content { color:#e3ebf1 !important; }
+.theme-dark .panel,.theme-dark .customer-main-column,.theme-dark .customer-side-column,
+.theme-dark .customer-welcome,.theme-dark .customer-quick-strip>button,
+.theme-dark .stat-card,.theme-dark .admin-quick-grid>button,
+.theme-dark .customer-login-card,.theme-dark .language-settings-panel {
+  background:#192938 !important; border-color:#304352 !important; color:#e4edf3 !important;
+  box-shadow:0 8px 24px #00000020 !important;
+}
+.theme-dark .panel h2,.theme-dark .panel h3,.theme-dark .panel h4,
+.theme-dark .panel b,.theme-dark .customer-welcome h2,.theme-dark .customer-quick-strip b,
+.theme-dark .admin-quick-grid b,.theme-dark .stat-card strong { color:#edf4f8 !important; }
+.theme-dark .panel p,.theme-dark .panel small,.theme-dark .muted,
+.theme-dark .section-intro p,.theme-dark .welcome-row p,
+.theme-dark .admin-quick-grid small,.theme-dark .stat-top { color:#a9bac7 !important; }
+.theme-dark input:not([type=checkbox]):not([type=radio]):not([type=color]),
+.theme-dark select,.theme-dark textarea {
+  background:#12212e !important; color:#e8f0f5 !important; border-color:#3b5060 !important;
+}
+.theme-dark .table-wrap,.theme-dark table th,.theme-dark table td { border-color:#344957 !important; }
+.theme-dark table th { background:#203443 !important; color:#c3d0d9 !important; }
+.theme-dark table td { color:#d7e2e9 !important; }
+.theme-dark .account-details-list>div,.theme-dark .conversation-item,
+.theme-dark .notification-item,.theme-dark .transaction-row { border-color:#344957 !important; }
+.theme-dark .outline { background:#203443 !important; color:#e1edf3 !important; border-color:#405666 !important; }
+.theme-dark .sidebar-colour-setting { background:#142532; border-color:#344957; }
+.theme-dark .sidebar-colour-setting label { color:#dce7ed; }
+.theme-dark .sidebar-colour-setting small { color:#a9bac7; }
+.theme-dark .customer-hero { filter:brightness(.82); }
+@media(max-width:760px) {
+  .theme-toggle { width:34px; height:34px; }
+  .language-picker select { max-width:105px; }
+  .sidebar-colour-setting { padding:12px; }
+}
