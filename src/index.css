@@ -1161,3 +1161,15 @@
   .customer-login-card { padding: 24px 20px; border-radius: 19px; }
   .customer-login-heading h1 { font-size: 26px; }
 }
+
+
+.customer-login-legacy {
+  border: 0;
+  background: transparent;
+  color: #66877d;
+  font: 600 11px Inter, ui-sans-serif, system-ui, sans-serif;
+  padding: 7px 4px;
+  cursor: pointer;
+}
+.customer-login-legacy:hover { color: #284f49; text-decoration: underline; }
+.customer-login-form input[inputmode="numeric"] { letter-spacing: .28em; font-variant-numeric: tabular-nums; }
