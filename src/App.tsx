@@ -154,13 +154,27 @@ export default function App() {
   }, []);
   const loadCustomerData = useCallback(async (userId: string) => {
     if (!supabase) return;
-    const [a, t, n] = await Promise.all([
-      supabase.from('demo_accounts').select('*').eq('user_id', userId).maybeSingle(),
-      supabase.from('demo_transactions').select('*').eq('is_visible', true).order('occurred_at', { ascending: false }).limit(30),
-      supabase.from('notifications').select('*').eq('user_id', userId).order('created_at', { ascending: false }).limit(30),
-    ]);
-    if (a.error) throw a.error; if (t.error) throw t.error; if (n.error) throw n.error;
-    setAccount(a.data); setTransactions(t.data || []); setNotifications(n.data || []);
+    const { data: accountData, error: accountError } = await supabase
+      .from('demo_accounts').select('*').eq('user_id', userId).maybeSingle();
+    if (accountError) throw accountError;
+    if (!accountData) {
+      setAccount(null); setTransactions([]); setNotifications([]);
+    } else {
+      const [transactionResult, notificationResult] = await Promise.all([
+        supabase.from('demo_transactions').select('*')
+          .eq('account_id', accountData.id).eq('is_visible', true)
+          .order('occurred_at', { ascending: false }).limit(30),
+        supabase.from('notifications').select('*').eq('user_id', userId)
+          .order('created_at', { ascending: false }).limit(30),
+      ]);
+      if (transactionResult.error) throw transactionResult.error;
+      if (notificationResult.error) throw notificationResult.error;
+      setAccount(accountData);
+      setTransactions(transactionResult.data || []);
+      // Notifications are intentionally independent of transaction visibility.
+      // Hiding a history row must not delete or hide its existing notification.
+      setNotifications(notificationResult.data || []);
+    }
     const { data: ownConversations, error: conversationError } = await supabase.from('support_conversations').select('*').eq('customer_id', userId).order('last_message_at', { ascending: false });
     if (conversationError) throw conversationError;
     setConversations((ownConversations || []) as Conversation[]);
@@ -671,7 +685,6 @@ export default function App() {
   </main>;
   if (!sessionUser || !profile) return <main className="customer-auth">
     <section className="customer-login-card">
-      <div className="customer-login-brand"><Brand name={brandName} logoUrl={brandLogoUrl} showTagline={false}/></div>
       <div className="customer-login-heading">
         <span>ACCOUNT ACCESS</span>
         <h1>Welcome back</h1>
@@ -697,7 +710,7 @@ export default function App() {
         <button className="customer-login-submit" type="submit" disabled={loginBusy}>{loginBusy?'Please wait…':'Continue'}</button>
         {entryRole === 'customer' && <button type="button" className="customer-login-legacy" onClick={()=>{setLegacyLogin(!legacyLogin);setError('');}}>{legacyLogin?'Use username and five-digit code':'Existing customer? Sign in with email and password'}</button>}
       </form>
-      <div className="customer-login-disclosure"><ShieldCheck size={16}/><p>Fictional banking simulator only. No real funds or payments are processed. Never enter real banking passwords, card details or one-time codes.</p></div>
+      <div className="customer-login-disclosure"><ShieldCheck size={16}/><p>Demo environment · Fictional account information only. No real payments are made. Use test access details only.</p></div>
     </section>
   </main>;
 
