@@ -868,3 +868,231 @@
  .customer-app .customer-pulse-strip small{font-size:7px}
  .customer-app .customer-pulse-strip b{font-size:13px}
 }
+
+
+/* 2026 customer refresh: brighter, calmer, more spacious banking interface */
+.customer-app {
+  --surface: #ffffff;
+  --ink: #193642;
+  --muted: #788b90;
+  --line: #e7efed;
+  --brand-soft: color-mix(in srgb, var(--brand-primary,#163b55) 7%, #ffffff);
+  background: #f5f8f7 !important;
+  color: var(--ink);
+}
+.customer-app .sidebar {
+  background: #ffffff !important;
+  border-right: 1px solid #e8efed;
+  box-shadow: 8px 0 30px #183d3a08;
+}
+.customer-app .sidebar .brand b,
+.customer-app .sidebar .nav-item,
+.customer-app .sidebar .profile-mini b { color: #29464d; }
+.customer-app .sidebar .brand small,
+.customer-app .sidebar .nav-label,
+.customer-app .sidebar .profile-mini small { color: #91a09f; }
+.customer-app .sidebar .nav-item { border-radius: 12px; }
+.customer-app .sidebar .nav-item:hover { background: #f4f8f6; color: var(--brand-primary); }
+.customer-app .sidebar .nav-item.active {
+  background: color-mix(in srgb,var(--brand-secondary,#287078) 10%,#ffffff) !important;
+  color: var(--brand-primary) !important;
+  box-shadow: inset 3px 0 var(--brand-secondary);
+}
+.customer-app .main-area { background: #f5f8f7; }
+.customer-app .topbar {
+  background: rgba(255,255,255,.94) !important;
+  border-bottom: 1px solid #e8efed !important;
+  box-shadow: 0 4px 20px #193d3b05;
+}
+.customer-app .topbar h1 { color: #24424a; font-weight: 700; letter-spacing: -.35px; }
+.customer-app .content { padding-top: 34px; padding-bottom: 64px; }
+.customer-app .customer-welcome {
+  align-items: center;
+  padding: 4px 0 20px;
+  border-bottom: 1px solid #e6eeeb;
+}
+.customer-app .customer-welcome .eyebrow { color: var(--brand-secondary); }
+.customer-app .customer-welcome h2 { color: #1c3b43; font-size: clamp(23px,2.2vw,30px); }
+.customer-app .customer-welcome p { color: #81918f; }
+.customer-app .welcome-date { padding: 12px 16px; border: 1px solid #e7efec; border-radius: 14px; background: #fff; }
+.customer-app .welcome-date > span { color: #91a09c; }
+.customer-app .welcome-date > b { color: #45615e; }
+.customer-app .customer-hero {
+  min-height: 285px;
+  border: 1px solid color-mix(in srgb,var(--brand-primary,#163b55) 12%,#ffffff);
+  border-radius: 23px;
+  padding: 34px 38px;
+  background: linear-gradient(120deg,
+    color-mix(in srgb,var(--brand-primary,#163b55) 10%,#ffffff) 0%,
+    color-mix(in srgb,var(--brand-secondary,#287078) 13%,#ffffff) 100%) !important;
+  color: #1d4148 !important;
+  box-shadow: 0 16px 42px color-mix(in srgb,var(--brand-primary,#163b55) 8%,transparent);
+}
+.customer-app .customer-hero:before {
+  background: radial-gradient(ellipse at 82% 12%,#ffffffbd,transparent 48%),
+    linear-gradient(130deg,transparent 40%,#ffffff65 100%);
+}
+.customer-app .hero-brandline { color: #294b50 !important; margin-bottom: 30px; }
+.customer-app .hero-brandline span small { color: #728b89 !important; }
+.customer-app .hero-balance-label { color: #6c8582 !important; }
+.customer-app .hero-balance-label span { color: var(--brand-secondary) !important; }
+.customer-app .hero-balance-value { color: #173c43 !important; font-size: clamp(30px,3vw,42px); }
+.customer-app .hero-account-line { color: #708783 !important; }
+.customer-app .hero-account-line b { color: #345a59 !important; }
+.customer-app .hero-orbit { border-color: #ffffffa8; }
+.customer-app .hero-glass-card {
+  border: 1px solid #ffffffd9;
+  background: linear-gradient(135deg,#ffffffd9,#ffffff8a 80%);
+  box-shadow: 0 18px 38px #214b4820;
+  backdrop-filter: blur(16px);
+}
+.customer-app .glass-card-top { color: #345c5b !important; }
+.customer-app .glass-card-top span:last-child { color: var(--brand-secondary) !important; }
+.customer-app .glass-card-number { color: #315452 !important; }
+.customer-app .glass-card-bottom { color: #69817e !important; }
+.customer-app .glass-chip { box-shadow: 0 2px 5px #8a754022; }
+.customer-app .hero-visual-caption { color: #6f8985 !important; }
+.customer-app .hero-actions button {
+  min-height: 43px;
+  border-radius: 11px;
+  border-color: color-mix(in srgb,var(--brand-primary) 18%,#ffffff);
+  background: #ffffffb8;
+  color: #315653;
+}
+.customer-app .hero-actions button:first-child {
+  background: linear-gradient(120deg,var(--brand-primary),var(--brand-secondary));
+  border-color: transparent;
+  color: #ffffff;
+  box-shadow: 0 7px 16px color-mix(in srgb,var(--brand-primary) 20%,transparent);
+}
+.customer-app .customer-quick-strip { gap: 12px; margin-bottom: 27px; }
+.customer-app .customer-quick-strip > button {
+  min-height: 90px;
+  border: 1px solid #e5eeeb;
+  border-radius: 16px;
+  background: #ffffff;
+  box-shadow: 0 7px 20px #173c3a08;
+}
+.customer-app .customer-quick-strip > button:hover {
+  border-color: color-mix(in srgb,var(--brand-secondary) 30%,#ffffff);
+  box-shadow: 0 13px 26px #173c3a10;
+}
+.customer-app .quick-icon { background: var(--brand-soft-2); color: var(--brand-secondary); }
+.customer-app .customer-quick-strip b { color: #29484d; font-size: 11px; }
+.customer-app .customer-quick-strip small { color: #879995; }
+.customer-app .customer-pulse-strip > div,
+.customer-app .customer-main-column,
+.customer-app .customer-side-column,
+.customer-app .customer-transactions,
+.customer-app .panel,
+.customer-app .stat-card {
+  border: 1px solid #e7efec;
+  border-radius: 17px;
+  background: #ffffff;
+  box-shadow: 0 8px 24px #193d3b07;
+}
+.customer-app .customer-main-column,
+.customer-app .customer-side-column { padding: 22px; }
+.customer-app .customer-section-heading h3,
+.customer-app .customer-side-heading h3 { color: #23444a; font-size: 18px; }
+.customer-app .customer-section-heading > div > span,
+.customer-app .customer-side-heading > span { color: var(--brand-secondary); }
+.customer-app .customer-transaction-row { padding: 17px 4px; border-color: #edf2f0; }
+.customer-app .customer-tx-icon { border-radius: 13px; }
+.customer-app .customer-tx-description b { color: #2b4a50; font-size: 12px; }
+.customer-app .customer-tx-description small { color: #91a09c; }
+.customer-app .customer-tx-amount b { font-size: 12px; }
+.customer-app .customer-detail-line { border-color: #edf2f0; }
+.customer-app .customer-detail-line span { color: #879995; }
+.customer-app .customer-detail-line b { color: #385a59; }
+.customer-app .customer-side-footer { background: #f4f8f6; border: 1px solid #e8f0ed; color: #617e78; border-radius: 12px; }
+.customer-app .customer-bank-banner { border-radius: 16px !important; box-shadow: 0 8px 22px #183c3a0b; }
+.customer-app .panel-heading h3 { color: #24444b; }
+.customer-app input:not([type="checkbox"]):not([type="radio"]):not([type="color"]),
+.customer-app select,
+.customer-app textarea {
+  border: 1px solid #dfe9e5;
+  border-radius: 11px;
+  background: #ffffff;
+  color: #28464b;
+}
+.customer-app input:focus,
+.customer-app select:focus,
+.customer-app textarea:focus {
+  outline: none;
+  border-color: var(--brand-secondary);
+  box-shadow: 0 0 0 3px color-mix(in srgb,var(--brand-secondary) 13%,transparent);
+}
+.customer-app button.primary {
+  border-radius: 11px;
+  background: linear-gradient(115deg,var(--brand-primary),var(--brand-secondary));
+  box-shadow: 0 7px 17px color-mix(in srgb,var(--brand-primary) 17%,transparent);
+}
+.customer-app .modal,
+.customer-app .trust-modal { border-radius: 20px; box-shadow: 0 24px 80px #102f3526; }
+.customer-app .customer-trust-experience { margin-top: 28px; }
+.customer-app .trust-footer-main,
+.customer-app .trust-footer-bottom { border-color: #e5eeeb; }
+.customer-app .cookie-consent { border: 1px solid #e4ece8; background: #ffffff; }
+.customer-app .empty-state { color: #849692; }
+.customer-app .status.good { background: #eaf6f0; color: #347b5c; }
+.customer-app .status.pending { background: #fff5e6; color: #9b7136; }
+
+/* Keep the customer sign-in page clean, bright and focused */
+.customer-auth .generic-auth-main {
+  display: grid;
+  grid-template-columns: minmax(0,1fr);
+  grid-template-areas: "form";
+  place-items: center;
+  min-height: 100vh;
+  padding: 42px 20px;
+  background: radial-gradient(ellipse at 50% 0%,#eaf5f1 0%,#f7faf9 45%,#ffffff 100%) !important;
+}
+.customer-auth .customer-login-story { display: none !important; }
+.customer-auth .generic-auth-main .login-card {
+  width: min(100%, 450px);
+  margin: auto;
+  padding: clamp(25px,4vw,42px);
+  border: 1px solid #e5eeea;
+  border-radius: 22px;
+  background: #ffffff;
+  box-shadow: 0 22px 65px #183e3a12;
+}
+.customer-auth .generic-auth-main .login-card h2 { color: #1c3d44; font-size: 27px; letter-spacing: -.7px; }
+.customer-auth .generic-auth-main .login-card .eyebrow { color: var(--brand-secondary); letter-spacing: 1.7px; }
+.customer-auth .generic-auth-main .login-card input {
+  height: 49px;
+  border: 1px solid #dfe9e5;
+  border-radius: 11px;
+  background: #fbfdfc;
+}
+.customer-auth .generic-auth-main .login-card input:focus {
+  border-color: var(--brand-secondary);
+  box-shadow: 0 0 0 3px color-mix(in srgb,var(--brand-secondary) 13%,transparent);
+  outline: none;
+}
+.customer-auth .generic-auth-main .login-card .primary {
+  min-height: 48px;
+  border-radius: 11px;
+  background: linear-gradient(115deg,var(--brand-primary,#163b55),var(--brand-secondary,#287078));
+  box-shadow: 0 8px 18px color-mix(in srgb,var(--brand-primary,#163b55) 18%,transparent);
+}
+@media (max-width: 760px) {
+  .customer-app .content { padding: 17px 13px 30px; }
+  .customer-app .customer-welcome { padding: 12px 13px; border: 1px solid var(--brand-line); border-radius: 15px; background: #ffffff; }
+  .customer-app .customer-welcome h2 { font-size: 21px; }
+  .customer-app .customer-hero { min-height: 0; padding: 24px 19px; border-radius: 18px; }
+  .customer-app .hero-balance-value { font-size: clamp(28px,8vw,36px); }
+  .customer-app .customer-quick-strip { grid-template-columns: repeat(3,minmax(0,1fr)); gap: 8px; }
+  .customer-app .customer-quick-strip > button { min-height: 82px; padding: 9px 5px; }
+  .customer-app .customer-pulse-strip { gap: 7px; }
+  .customer-app .customer-main-column,
+  .customer-app .customer-side-column { padding: 15px; border-radius: 15px; }
+  .customer-app .customer-transaction-row { gap: 8px; padding: 13px 0; }
+  .customer-app .customer-tx-description b { font-size: 10px; }
+  .customer-app .customer-tx-amount b { font-size: 10px; }
+  .customer-app .sidebar { background: rgba(255,255,255,.97) !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .customer-app *, .customer-auth * { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
+}
