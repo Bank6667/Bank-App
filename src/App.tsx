@@ -361,7 +361,7 @@ export default function App() {
       const { error: profileError } = await supabase.from('profiles').update({
         display_name: customerForm.display_name.trim(), username, phone: customerForm.phone.trim() || null,
         address: customerForm.address.trim() || null, country_name: customerForm.country_name.trim() || null,
-        country_code: countryCode, username, avatar_url: customerForm.avatar_url || null,
+        country_code: countryCode, avatar_url: customerForm.avatar_url || null,
       }).eq('id', editingCustomerId);
       if (profileError) throw profileError;
       const { error: accountError } = await supabase.from('demo_accounts').update({
