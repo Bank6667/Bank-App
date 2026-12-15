@@ -1512,3 +1512,19 @@
   .language-picker select { max-width:105px; }
   .sidebar-colour-setting { padding:12px; }
 }
+
+
+/* Admin transaction history actions */
+.inline-actions { display: inline-flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.danger-text { color: #b42318 !important; }
+.danger-text:hover { color: #7a271a !important; }
+.notification-row { display: flex; align-items: flex-start; gap: 12px; padding: 14px 0; border-bottom: 1px solid var(--border, #e5eaf0); }
+.notification-row:last-child { border-bottom: 0; }
+.notification-row .notification-copy { flex: 1; min-width: 0; }
+.notification-row .notification-copy p { margin: 4px 0; }
+.notification-row .notification-copy small { color: var(--muted, #68778a); }
+@media (max-width: 640px) {
+  .notification-row { flex-wrap: wrap; }
+  .notification-row > button { margin-left: 42px; }
+  .inline-actions { gap: 8px; }
+}
