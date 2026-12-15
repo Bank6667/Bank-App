@@ -583,19 +583,25 @@ export default function App() {
       <p style={{fontSize:12,lineHeight:1.6,color:'#718096',marginTop:28}}>This demonstration is independently developed and is not affiliated with, endorsed by, or connected to any real bank, payment provider or financial institution.</p>
     </section>
   </main>;
-  if (!sessionUser || !profile) return <main style={{minHeight:'100vh',width:'100%',background:'#fff',color:'#171717',display:'flex',alignItems:'center',justifyContent:'center',padding:'24px',fontFamily:'Arial,Helvetica,sans-serif'}}>
-    <section style={{width:'100%',maxWidth:380}}>
-      <form onSubmit={login} style={{display:'grid',gap:16}}>
-        {error&&<div role="alert" style={{fontSize:13,color:'#b42318',lineHeight:1.5}}>{error}</div>}
-        <label style={{display:'grid',gap:7,fontSize:13,fontWeight:600,color:'#333'}}>Username
-          <input type="email" value={email} onChange={e=>setEmail(e.target.value)} placeholder="Enter your username" autoComplete="username" required style={{boxSizing:'border-box',width:'100%',height:50,border:'1px solid #d5d5d5',borderRadius:5,padding:'0 14px',fontSize:15,background:'#fff',color:'#171717',outlineColor:'#555'}}/>
+  if (!sessionUser || !profile) return <main className="customer-auth">
+    <section className="customer-login-card">
+      <div className="customer-login-brand"><Brand name={brandName} logoUrl={brandLogoUrl} showTagline={false}/></div>
+      <div className="customer-login-heading">
+        <span>ACCOUNT ACCESS</span>
+        <h1>Welcome back</h1>
+        <p>Sign in with the access details provided by your administrator.</p>
+      </div>
+      <form className="customer-login-form" onSubmit={login}>
+        {error&&<div role="alert" className="customer-login-error">{error}</div>}
+        <label>Username / email
+          <input className="customer-login-input" type="email" value={email} onChange={e=>setEmail(e.target.value)} placeholder="Enter your username" autoComplete="username" required/>
         </label>
-        <label style={{display:'grid',gap:7,fontSize:13,fontWeight:600,color:'#333'}}>Access code
-          <input type="password" value={password} onChange={e=>setPassword(e.target.value)} placeholder="Enter your access code for this site" autoComplete="current-password" required style={{boxSizing:'border-box',width:'100%',height:50,border:'1px solid #d5d5d5',borderRadius:5,padding:'0 14px',fontSize:15,background:'#fff',color:'#171717',outlineColor:'#555'}}/>
+        <label>Password / access code
+          <input className="customer-login-input" type="password" value={password} onChange={e=>setPassword(e.target.value)} placeholder="Enter your access code" autoComplete="current-password" required/>
         </label>
-        <button type="submit" disabled={loginBusy} style={{height:48,border:0,borderRadius:5,background:'#171717',color:'#fff',fontSize:14,fontWeight:700,cursor:loginBusy?'wait':'pointer',opacity:loginBusy?.7:1}}>{loginBusy?'Please wait…':'Continue'}</button>
+        <button className="customer-login-submit" type="submit" disabled={loginBusy}>{loginBusy?'Please wait…':'Continue'}</button>
       </form>
-      
+      <div className="customer-login-disclosure"><ShieldCheck size={16}/><p>Fictional banking simulator only. No real funds or payments are processed. Never enter real banking passwords, card details or one-time codes.</p></div>
     </section>
   </main>;
 
