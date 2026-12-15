@@ -10,7 +10,17 @@ export const supabase = isSupabaseConfigured
 
 export async function simulatorAction<T = any>(body: Record<string, unknown>): Promise<T> {
   if (!supabase) throw new Error('The app is not connected. Add the Supabase environment variables in Vercel.');
-  const { data, error } = await supabase.functions.invoke('simulator-actions', { body });
+  // Refresh the session before every privileged server action so an expired JWT
+  // cannot be mistaken for a missing administrator permission.
+  const { data: refreshed, error: refreshError } = await supabase.auth.refreshSession();
+  const session = refreshed.session;
+  if (refreshError || !session?.access_token) {
+    throw new Error('Your session has expired. Sign out and sign in again, then retry.');
+  }
+  const { data, error } = await supabase.functions.invoke('simulator-actions', {
+    body,
+    headers: { Authorization: `Bearer ${session.access_token}` },
+  });
   if (error) {
     let message = error.message || 'Simulator action failed.';
     const context = (error as any).context;
