@@ -829,3 +829,42 @@
 }
 
 .auth-simulator-warning{display:flex;align-items:flex-start;gap:11px;margin:15px 0 18px;padding:13px 14px;border:1px solid #d7c49c;border-left:3px solid #a78346;border-radius:9px;background:#fbf7ee;color:#655437;font-size:11px;line-height:1.65}.auth-simulator-warning svg{flex:none;margin-top:1px;color:#92713d}.auth-simulator-warning b{display:block;margin-bottom:2px;color:#574322;font-size:11px}
+
+
+/* Customer dashboard polish: brighter navigation, richer action tiles and live activity */
+.customer-app .customer-quick-strip{grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.customer-app .customer-quick-strip>button{position:relative;min-height:88px;align-items:flex-start;padding:13px 12px;border-radius:15px;overflow:hidden;background:linear-gradient(145deg,#fff 0%,var(--brand-soft-2) 100%);box-shadow:0 7px 18px color-mix(in srgb,var(--brand-primary) 7%,transparent)}
+.customer-app .customer-quick-strip>button:after{content:"";position:absolute;right:-20px;top:-24px;width:65px;height:65px;border-radius:50%;background:color-mix(in srgb,var(--brand-secondary) 9%,transparent);pointer-events:none}
+.customer-app .customer-quick-strip>button:nth-child(2) .quick-icon{background:#e9f0ff;color:#466bd2}
+.customer-app .customer-quick-strip>button:nth-child(3) .quick-icon{background:#fff0e8;color:#c16f3d}
+.customer-app .customer-quick-strip>button:nth-child(4) .quick-icon{background:#f2eaff;color:#8b60c7}
+.customer-app .customer-quick-strip>button:nth-child(5) .quick-icon{background:#e4f6f1;color:#258b76}
+.customer-app .customer-quick-strip>button:hover{transform:translateY(-3px);box-shadow:0 13px 25px color-mix(in srgb,var(--brand-primary) 12%,transparent)}
+.customer-app .customer-quick-strip b{font-size:10px}
+.customer-app .customer-quick-strip small{font-size:8px;line-height:1.45}
+.customer-app .customer-pulse-strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px;margin:0 0 17px}
+.customer-app .customer-pulse-strip>div{display:flex;align-items:center;gap:11px;min-width:0;padding:12px 14px;border:1px solid var(--brand-line);border-radius:13px;background:linear-gradient(130deg,#fff,var(--brand-soft));box-shadow:0 5px 15px color-mix(in srgb,var(--brand-primary) 5%,transparent)}
+.customer-app .customer-pulse-strip>div>span:last-child{display:grid;gap:3px;min-width:0}
+.customer-app .customer-pulse-strip small{color:#8a999b;font-size:8px;font-weight:700}
+.customer-app .customer-pulse-strip b{color:#29454e;font:750 15px Manrope;overflow-wrap:anywhere}
+.customer-app .pulse-icon{display:grid;place-items:center;width:35px;height:35px;flex:none;border-radius:11px}
+.customer-app .pulse-violet{background:#eee8ff;color:#7655bd}
+.customer-app .pulse-coral{background:#fff0e9;color:#c56b4e}
+.customer-app .pulse-teal{background:#e5f5ef;color:#32866f}
+.customer-app .customer-welcome{border-color:var(--brand-line);background:linear-gradient(115deg,#fff 0%,var(--brand-soft-2) 72%,var(--brand-soft) 100%)}
+.customer-app .customer-welcome-bank-brand{color:var(--brand-primary)}
+.customer-app .customer-welcome-bank-brand>span{background:linear-gradient(135deg,var(--brand-primary),var(--brand-secondary));color:#fff;box-shadow:0 6px 15px color-mix(in srgb,var(--brand-primary) 22%,transparent)}
+.customer-app .customer-section-heading>div>span{color:var(--brand-secondary)}
+.customer-app .customer-transaction-row:hover{background:color-mix(in srgb,var(--brand-secondary) 4%,white)}
+.customer-app .customer-main-column,.customer-app .customer-side-column{box-shadow:0 8px 24px color-mix(in srgb,var(--brand-primary) 5%,transparent)}
+.customer-app .welcome-admin-copy{white-space:pre-line;line-height:1.8}
+@media(max-width:1050px){.customer-app .customer-quick-strip{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:760px){
+ .customer-app .customer-quick-strip{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+ .customer-app .customer-quick-strip>button{min-height:86px;align-items:center;padding:9px 5px}
+ .customer-app .customer-pulse-strip{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-bottom:12px}
+ .customer-app .customer-pulse-strip>div{flex-direction:column;align-items:flex-start;gap:6px;padding:10px 8px;border-radius:12px}
+ .customer-app .customer-pulse-strip .pulse-icon{width:30px;height:30px}
+ .customer-app .customer-pulse-strip small{font-size:7px}
+ .customer-app .customer-pulse-strip b{font-size:13px}
+}
