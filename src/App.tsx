@@ -622,6 +622,11 @@ export default function App() {
       <button onClick={()=>setTab('notifications')}><span className="quick-icon"><Bell/></span><span><b>{t('Notifications')}</b><small>{unread?`${unread} unread update${unread===1?'':'s'}`:'Your latest account updates'}</small></span><ChevronDown/></button>
       <button onClick={()=>setTab('settings')}><span className="quick-icon"><Settings/></span><span><b>{t('Account settings')}</b><small>Manage your preferences</small></span><ChevronDown/></button>
     </section>
+    <section className="customer-pulse-strip" aria-label="Account activity summary">
+      <div><span className="pulse-icon pulse-violet"><Activity size={17}/></span><span><small>Recorded activity</small><b>{transactions.length}</b></span></div>
+      <div><span className="pulse-icon pulse-coral"><Bell size={17}/></span><span><small>Unread updates</small><b>{unread}</b></span></div>
+      <div><span className="pulse-icon pulse-teal"><ShieldCheck size={17}/></span><span><small>Account status</small><b>{account?.account_status||'Active'}</b></span></div>
+    </section>
     <section className="customer-overview-grid">
       <div className="customer-main-column">
         <div className="customer-section-heading"><div><span>{language==='fr'?'ACTIVITÉ DU COMPTE':language==='es'?'ACTIVIDAD DE LA CUENTA':language==='pt'?'ATIVIDADE DA CONTA':language==='ar'?'نشاط الحساب':'ACCOUNT ACTIVITY'}</span><h3>{t('Recent transactions')}</h3></div><button onClick={()=>setTab('transactions')}>{t('View all')} <ArrowUpRight size={15}/></button></div>
