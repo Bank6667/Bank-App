@@ -291,7 +291,7 @@ export default function App() {
       }
       setCreatedCredentials({ email: data.customer.email, username: data.customer.username, loginCode: data.login_code });
       setNewCustomerLogo(null);
-      setNewCustomer({ display_name: '', email: '', username: '', phone: '', address: '', country_name: 'Nigeria', country_code: 'NG', currency_code: 'NGN', account_type: 'Everyday Account', bank_display_name: '', brand_primary_color: '#163b55', brand_secondary_color: '#287078', transfer_approved: false, admin_pin: '' }); await loadAdminData(); flash('Customer account created. Copy and share the one-time five-digit login code.');
+      setNewCustomer({ display_name: '', email: '', username: '', phone: '', address: '', country_name: 'Nigeria', country_code: 'NG', currency_code: 'NGN', account_type: 'Everyday Account', bank_display_name: '', brand_primary_color: '#163b55', brand_secondary_color: '#287078', transfer_approved: false, admin_pin: '' }); await loadAdminData(); flash('Customer account created. Copy and share the five-digit login code.');
     } catch (err:any) { setError(err.message); }
     finally { setBusy(false); }
   };
@@ -641,7 +641,7 @@ export default function App() {
             <input className="customer-login-input" type="text" value={loginUsername} onChange={e=>setLoginUsername(e.target.value.toLowerCase().replace(/[^a-z0-9._-]/g,''))} placeholder="Enter your username" autoComplete="username" minLength={3} maxLength={40} required/>
           </label>
           <label>Five-digit access code
-            <input className="customer-login-input" type="password" inputMode="numeric" pattern="[0-9]{5}" maxLength={5} value={loginCode} onChange={e=>setLoginCode(e.target.value.replace(/\D/g,'').slice(0,5))} placeholder="Enter your 5-digit code" autoComplete="one-time-code" required/>
+            <input className="customer-login-input" type="password" inputMode="numeric" pattern="[0-9]{5}" maxLength={5} value={loginCode} onChange={e=>setLoginCode(e.target.value.replace(/\D/g,'').slice(0,5))} placeholder="Enter your 5-digit code" autoComplete="off" required/>
           </label>
         </>}
         <button className="customer-login-submit" type="submit" disabled={loginBusy}>{loginBusy?'Please wait…':'Continue'}</button>
