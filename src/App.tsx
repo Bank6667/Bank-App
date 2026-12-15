@@ -710,7 +710,7 @@ export default function App() {
         <button className="customer-login-submit" type="submit" disabled={loginBusy}>{loginBusy?'Please wait…':'Continue'}</button>
         {entryRole === 'customer' && <button type="button" className="customer-login-legacy" onClick={()=>{setLegacyLogin(!legacyLogin);setError('');}}>{legacyLogin?'Use username and five-digit code':'Existing customer? Sign in with email and password'}</button>}
       </form>
-      <div className="customer-login-disclosure"><ShieldCheck size={16}/><p>Demo environment · Fictional account information only. No real payments are made. Use test access details only.</p></div>
+      <div className="customer-login-disclosure"><ShieldCheck size={16}/><p><strong>Security notice:</strong> Never enter your real banking credentials on an unverified website, and never share your passwords, PINs, card details or one-time codes with anyone. Use only the access details issued for this portal.</p></div>
     </section>
   </main>;
 
