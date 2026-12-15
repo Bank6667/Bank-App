@@ -7,7 +7,7 @@ import {
 import { isSupabaseConfigured, supabase, simulatorAction } from './lib/supabase';
 
 
-type Profile = { id: string; role: 'admin' | 'customer'; display_name: string; email: string | null; avatar_url?: string | null; avatar_display_url?: string | null; phone?: string | null; address?: string | null; country_name?: string | null; country_code?: string | null; demo_pin_set_at?: string | null; welcome_seen_at?: string | null };
+type Profile = { id: string; role: 'admin' | 'customer'; display_name: string; email: string | null; username?: string | null; avatar_url?: string | null; avatar_display_url?: string | null; phone?: string | null; address?: string | null; country_name?: string | null; country_code?: string | null; demo_pin_set_at?: string | null; welcome_seen_at?: string | null };
 type Account = { id: string; user_id: string; created_at?: string; display_account_name: string; bank_display_name: string; bank_logo_url?: string | null; bank_banner_url?: string | null; brand_primary_color?: string; brand_secondary_color?: string; currency_code: string; country_name?: string; country_code?: string; simulated_balance: number; account_suffix: string; account_number?: string | null; account_type?: string; account_status?: string; transfer_approved?: boolean; branch_name?: string | null; branch_address?: string | null; support_phone?: string | null; support_email?: string | null; website_url?: string | null; cardholder_name?: string | null; card_last4?: string | null; card_expiry?: string | null; card_status?: string; card_image_url?: string | null };
 type Tx = { id: string; description: string; amount: number; direction: 'in'|'out'; status: string; occurred_at: string; currency_code?: string; sender_name?: string | null; is_visible?: boolean; hidden_at?: string | null; hidden_by?: string | null };
 type Notice = { id: string; title: string; body: string; read_at: string | null; created_at: string };
@@ -47,6 +47,9 @@ export default function App() {
   const [booting, setBooting] = useState(true);
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [loginUsername, setLoginUsername] = useState('');
+  const [loginCode, setLoginCode] = useState('');
+  const [legacyLogin, setLegacyLogin] = useState(false);
   const [loginBusy, setLoginBusy] = useState(false);
   const [error, setError] = useState('');
   const [tab, setTab] = useState('overview');
@@ -75,8 +78,8 @@ export default function App() {
   const [mobileNav, setMobileNav] = useState(false);
   const [busy, setBusy] = useState(false);
   const [toast, setToast] = useState('');
-  const [newCustomer, setNewCustomer] = useState({ display_name: '', email: '', phone: '', address: '', country_name: 'Nigeria', country_code: 'NG', currency_code: 'NGN', account_type: 'Everyday Account', bank_display_name: '', brand_primary_color: '#163b55', brand_secondary_color: '#287078', transfer_approved: false, admin_pin: '' });
-  const [createdCredentials, setCreatedCredentials] = useState<{email:string;password:string}|null>(null);
+  const [newCustomer, setNewCustomer] = useState({ display_name: '', email: '', username: '', phone: '', address: '', country_name: 'Nigeria', country_code: 'NG', currency_code: 'NGN', account_type: 'Everyday Account', bank_display_name: '', brand_primary_color: '#163b55', brand_secondary_color: '#287078', transfer_approved: false, admin_pin: '' });
+  const [createdCredentials, setCreatedCredentials] = useState<{email:string;username:string;loginCode:string}|null>(null);
   const [editingCustomerId, setEditingCustomerId] = useState('');
   const [customerForm, setCustomerForm] = useState<any>({});
   const [adjust, setAdjust] = useState({ customer_id: '', amount: '', direction: 'in', description: 'Incoming account credit', sender_name: '', occurred_at: localDateTimeInput() });
@@ -225,9 +228,21 @@ export default function App() {
     e.preventDefault(); setError(''); setLoginBusy(true);
     try {
       if (!supabase) throw new Error('Supabase is not configured yet.');
-      const { data, error: e2 } = await supabase.auth.signInWithPassword({ email: email.trim(), password });
-      if (e2) throw e2;
-      const { data: p, error: pErr } = await supabase.from('profiles').select('id,role,display_name,email,avatar_url,phone,address,country_name,country_code,demo_pin_set_at,welcome_seen_at,created_at').eq('id', data.user.id).single();
+      let signedInUser: any = null;
+      if (entryRole === 'admin' || legacyLogin) {
+        const { data, error: authError } = await supabase.auth.signInWithPassword({ email: email.trim(), password });
+        if (authError) throw authError;
+        signedInUser = data.user;
+      } else {
+        const { data: loginData, error: loginError } = await supabase.functions.invoke('customer-login', {
+          body: { username: loginUsername.trim(), code: loginCode }
+        });
+        if (loginError || !loginData?.token_hash) throw new Error(loginData?.error || 'The username or access code is incorrect.');
+        const { data, error: verifyError } = await supabase.auth.verifyOtp({ token_hash: loginData.token_hash, type: 'magiclink' });
+        if (verifyError || !data.user) throw new Error('Sign-in could not be completed. Check your details and try again.');
+        signedInUser = data.user;
+      }
+      const { data: p, error: pErr } = await supabase.from('profiles').select('id,role,display_name,email,avatar_url,phone,address,country_name,country_code,demo_pin_set_at,welcome_seen_at,created_at').eq('id', signedInUser.id).single();
       if (pErr) throw pErr;
       if (entryRole && p.role !== entryRole) { await supabase.auth.signOut(); throw new Error(`This link is for ${entryRole === 'admin' ? 'administrators' : 'customers'} only. Sign in with the correct account.`); }
       const displayProfile = await addAvatarDisplayUrl(p as Profile); setProfile(displayProfile); await refresh(p as Profile); setTab('overview');
@@ -263,7 +278,7 @@ export default function App() {
         throw new Error(detail);
       }
       if (data?.error) throw new Error(data.error);
-      setCreatedCredentials({ email: data.customer.email, password: data.temporary_password });
+      setCreatedCredentials({ email: data.customer.email, username: data.customer.username, loginCode: data.login_code });
       if (newCustomerLogo && supabase) {
         try {
           const ext = newCustomerLogo.type === 'image/png' ? 'png' : newCustomerLogo.type === 'image/webp' ? 'webp' : 'jpg';
@@ -275,9 +290,9 @@ export default function App() {
           if (logoSaveError) throw logoSaveError;
         } catch (logoError:any) { setError('Customer created successfully, but the logo could not be saved: '+logoError.message); }
       }
-      setCreatedCredentials({ email: data.customer.email, password: data.temporary_password });
+      setCreatedCredentials({ email: data.customer.email, username: data.customer.username, loginCode: data.login_code });
       setNewCustomerLogo(null);
-      setNewCustomer({ display_name: '', email: '', phone: '', address: '', country_name: 'Nigeria', country_code: 'NG', currency_code: 'NGN', account_type: 'Everyday Account', bank_display_name: '', brand_primary_color: '#163b55', brand_secondary_color: '#287078', transfer_approved: false, admin_pin: '' }); await loadAdminData(); flash('Customer account created with its own bank identity. Save the temporary password now.');
+      setNewCustomer({ display_name: '', email: '', username: '', phone: '', address: '', country_name: 'Nigeria', country_code: 'NG', currency_code: 'NGN', account_type: 'Everyday Account', bank_display_name: '', brand_primary_color: '#163b55', brand_secondary_color: '#287078', transfer_approved: false, admin_pin: '' }); await loadAdminData(); flash('Customer account created with its own bank identity. Save the temporary password now.');
     } catch (err:any) { setError(err.message); }
     finally { setBusy(false); }
   };
