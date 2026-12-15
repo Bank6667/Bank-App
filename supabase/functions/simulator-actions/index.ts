@@ -144,14 +144,13 @@ Deno.serve(async (req: Request) => {
       const amount = Number(body.amount);
       const direction = String(body.direction ?? "");
       const description = String(body.description ?? "").trim();
-      const sourceMode = String(body.source_mode ?? "management");
-      const senderName = sourceMode === "management" ? "Management" : String(body.sender_name ?? "").trim();
+      const senderName = String(body.sender_name ?? "").trim();
       const occurredAt = String(body.occurred_at ?? "");
       if (!customerId) return reply({ error: "Choose a customer first." }, 400);
       if (!Number.isFinite(amount) || amount <= 0) return reply({ error: "Enter a valid amount." }, 400);
       if (!["in", "out"].includes(direction)) return reply({ error: "Choose incoming or outgoing." }, 400);
       if (!description || description.length > 160) return reply({ error: "Enter a transaction description." }, 400);
-      if (!senderName || senderName.length > 100) return reply({ error: "Enter a valid source or sender name." }, 400);
+      if (senderName.length > 100) return reply({ error: "The sender or recipient name must be 100 characters or fewer." }, 400);
       const parsedDate = new Date(occurredAt);
       if (!occurredAt || Number.isNaN(parsedDate.getTime())) return reply({ error: "Choose a valid transaction date and time." }, 400);
       const { data, error } = await adminClient.rpc("admin_record_transaction", {
