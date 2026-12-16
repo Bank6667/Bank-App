@@ -1528,3 +1528,99 @@
   .notification-row > button { margin-left: 42px; }
   .inline-actions { gap: 8px; }
 }
+
+
+/* Focused, mobile-safe customer welcome dialog */
+.welcome-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: grid;
+  place-items: center;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: max(20px, env(safe-area-inset-top)) 18px max(20px, env(safe-area-inset-bottom));
+  background: rgba(10, 28, 42, .72);
+  -webkit-backdrop-filter: blur(5px);
+  backdrop-filter: blur(5px);
+}
+.welcome-modal {
+  width: min(100%, 480px);
+  max-height: min(82vh, 720px);
+  max-height: min(82dvh, 720px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  margin: auto;
+  padding: clamp(23px, 5vw, 36px);
+  border: 1px solid #e5ece9;
+  border-radius: 22px;
+  background: #fff;
+  box-shadow: 0 28px 90px rgba(4, 22, 34, .3);
+  color: #203c43;
+  text-align: left;
+}
+.welcome-modal-icon {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  margin-bottom: 17px;
+  border-radius: 15px;
+  background: #eaf4ef;
+  color: #39745f;
+}
+.welcome-modal-kicker {
+  color: #718d82;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1.7px;
+}
+.welcome-modal h2 {
+  margin: 7px 0 13px;
+  color: #1c3b43;
+  font: 800 25px/1.2 Manrope, sans-serif;
+}
+.welcome-modal-message {
+  max-height: 34vh;
+  overflow-y: auto;
+  overflow-wrap: anywhere;
+  color: #586e6a;
+  font-size: 13px;
+  line-height: 1.75;
+  white-space: pre-wrap;
+}
+.welcome-modal .disclosure {
+  margin: 18px 0;
+  padding: 12px 13px;
+  font-size: 10px;
+  line-height: 1.6;
+}
+.welcome-modal-continue {
+  min-height: 48px;
+  margin-top: 2px;
+  border-radius: 12px;
+}
+@media (max-width: 600px) {
+  .welcome-modal-backdrop {
+    place-items: center;
+    padding: max(14px, env(safe-area-inset-top)) 13px max(14px, env(safe-area-inset-bottom));
+  }
+  .welcome-modal {
+    width: 100%;
+    max-width: 460px;
+    max-height: min(84vh, 680px);
+    max-height: min(84dvh, 680px);
+    padding: 24px 20px 20px;
+    border-radius: 20px;
+  }
+  .welcome-modal-icon { width: 43px; height: 43px; margin-bottom: 13px; }
+  .welcome-modal h2 { font-size: 23px; }
+  .welcome-modal-message { max-height: 30dvh; font-size: 12px; line-height: 1.7; }
+  .welcome-modal .disclosure { margin: 14px 0; }
+  .welcome-modal-continue { min-height: 50px; }
+}
+@media (max-width: 360px) {
+  .welcome-modal-backdrop { padding-left: 10px; padding-right: 10px; }
+  .welcome-modal { padding: 20px 16px 16px; }
+  .welcome-modal-message { font-size: 11px; }
+}
